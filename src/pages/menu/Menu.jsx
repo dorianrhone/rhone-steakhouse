@@ -39,7 +39,8 @@ const Menu = () => {
         "STEAK & CHOPS",
         "SEAFOOD",
         "DESSERT",
-        "WINES"
+        "WINES",
+        "SUGGESTIONS"
     ];
 
     return (
@@ -49,7 +50,7 @@ const Menu = () => {
                 description="STEAK - SEAFOOD - WINE"
             />
             <div className="add-item-button">
-                <button id="btn-add-item" onClick={openAddDialog}>+ Add Menu Item</button>
+                <button id="btn-add-item" onClick={openAddDialog}>+ Add Menu Suggestion</button>
             </div>
 
             {showAddDialog && (<AddItem

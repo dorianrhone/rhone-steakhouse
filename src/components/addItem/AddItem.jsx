@@ -60,11 +60,7 @@ const AddItem = (props) => {
                             <label htmlFor="item-category">Category:</label>
                             <select id="item-category" name="category" required>
                                 <option value="">Select a category</option>
-                                <option value="APPETIZERS">APPETIZERS</option>
-                                <option value="STEAK & CHOPS">STEAK & CHOPS</option>
-                                <option value="SEAFOOD">SEAFOOD</option>
-                                <option value="DESSERT">DESSERT</option>
-                                <option value="WINES">WINES</option>
+                                <option value="SUGGESTIONS">SUGGESTIONS</option>
                             </select>
                         </p>
 
