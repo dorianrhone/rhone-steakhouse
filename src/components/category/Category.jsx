@@ -2,7 +2,7 @@ import "./Category.css";
 import ItemCard from "../itemCard/ItemCard";
 import { API_BASE_URL } from "../../config";
 
-const Category = ({ title, categoryImage, items = [], type }) => {
+const Category = ({ title, categoryImage, items = [], type, updateMenuItem, hideMenuItem }) => {
     return (
         <section className="category-container">
             <div className="category-feature-img">
@@ -21,6 +21,8 @@ const Category = ({ title, categoryImage, items = [], type }) => {
                         price={item.price}
                         img_name={item.img_name}
                         type={type}
+                        updateMenuItem={updateMenuItem}
+                        hideMenuItem={hideMenuItem}
                         />
                     ))}
                 </div>

@@ -23,6 +23,14 @@ const Menu = () => {
         setMenuItems([...menuItems, item]);
     };
 
+    const updateMenuItem = (updatedItem) => {
+        setMenuItems(menuItems.map((item) => item._id === updatedItem._id ? updatedItem : item));
+    };
+
+    const hideMenuItem = (id) => {
+        setMenuItems(menuItems.filter((item) => item._id !== id));
+    };
+
     useEffect(() =>{ 
         const loadMenuItems = async() => {
             const response = await axios.get(`${API_BASE_URL}/api/menu`);
@@ -67,6 +75,8 @@ const Menu = () => {
                         title={category}
                         categoryImage={menuItems.find(i => i.category === category)?.img_name}
                         items={menuItems.filter(i => i.category === category)}
+                        updateMenuItem={updateMenuItem}
+                        hideMenuItem={hideMenuItem}
                      />
                 ))}
             </div>

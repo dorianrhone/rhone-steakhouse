@@ -1,7 +1,22 @@
 import "./ItemDialog.css";
-import { API_BASE_URL } from "../../config";
+import { useState } from "react";
+import DetailsDialog from "./details_dialog/DetailsDialog";
+import DeleteDialog from "./delete_dialog/DeleteDialog";
+import EditDialog from "./edit_dialog/EditDialog";
 
-const ItemDialog = ({item, onClose}) => {
+const ItemDialog = ({item, onClose, updateMenuItem, hideMenuItem}) => {
+    const [showContent, setShowContent] = useState("details");
+
+    const showEdit = (e) => {
+        e.preventDefault();
+        setShowContent("edit");
+    };
+
+    const showDelete = (e) => {
+        e.preventDefault();
+        setShowContent("delete");
+    };
+
     return (
         <div id="item-dialog" className="w3-modal">
             <div className="w3-modal-content">
@@ -11,11 +26,36 @@ const ItemDialog = ({item, onClose}) => {
                         &times;</span>
                 </div>
                 <div id="item-dialog-content">
-                    <img src={`${API_BASE_URL}/images/${item.img_name}`} alt="Item" />
-                    <p>{item.category}</p>
-                    <h2>{item.name}</h2>
-                    <p>{item.description}</p>
-                    <span className="item-price">{item.price}</span>
+                    {showContent === "details" ? (
+                        <DetailsDialog 
+                            item={item}
+                            showEdit={showEdit}
+                            showDelete={showDelete}
+                        />
+                    ) : showContent === "edit" ? (
+                        <EditDialog 
+                            menuItem={item}
+                            name={item.name}
+                            category={item.category}
+                            description={item.description}
+                            price={item.price}
+                            main_image={item.img_name}
+                            closeDialog={() => setShowContent("details")}
+                            updateMenuItem={updateMenuItem}
+                        />
+                    ) : (
+                        <DeleteDialog 
+                            menuItem={item}
+                            name={item.name}
+                            closeDialog={() => setShowContent("details")}
+                            hideMenuItem={() => {
+                                if (hideMenuItem) {
+                                    hideMenuItem(item._id);
+                                }
+                                onClose();
+                            }}
+                        />
+                    )}
                 </div>
             </div>
         </div>

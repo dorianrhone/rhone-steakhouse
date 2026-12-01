@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import "./EditDialog.css";
 import { API_BASE_URL } from '../../../config';
 
 const EditDialog = (props) => {
@@ -21,10 +22,12 @@ const EditDialog = (props) => {
         });
 
         if(response.status === 200) {
+            const updatedItem = await response.json();
             setResult("Menu item updated successfully.");
             props.closeDialog();
-            props.updateMenuItem();
+            props.updateMenuItem(updatedItem);
         } else {
+            const errorMessage = await response.text();
             setResult(`Error updating menu item: ${errorMessage}`);
         }
     };

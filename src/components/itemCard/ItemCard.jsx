@@ -3,7 +3,7 @@ import ItemDialog from "../itemDialog/ItemDialog";
 import { useState } from "react";
 import { API_BASE_URL } from "../../config";
 
-const ItemCard = (items) => {
+const ItemCard = (props) => {
     const [showDialog, setShowDialog] = useState(false);
 
     const showDetails = () => {
@@ -11,27 +11,33 @@ const ItemCard = (items) => {
     };
 
     const hideDetails = (e) => {
-        e.stopPropagation();
+        if(e) {
+            e.stopPropagation();
+        }
         setShowDialog(false);
     };
 
     return (
         <div className="item-card" onClick={showDetails}>
-            <img src={`${API_BASE_URL}/images/${items.img_name}`} alt="Item" />
+            <img src={`${API_BASE_URL}/images/${props.img_name}`} alt="Item" />
             <div className="item-details">
                 <div className="item-header">
-                    <h3>{items.name}</h3>
-                    <span className="item-price">{items.price}</span>
+                    <h3>{props.name}</h3>
+                    <span className="item-price">{props.price}</span>
                 </div>
-                <p>{items.description}</p>
+                <p>{props.description}</p>
                 {showDialog && <ItemDialog
-                    _id={items._id}
-                    name={items.name}
-                    category={items.category}
-                    description={items.description}
-                    price={items.price}
-                    img_name={items.img_name}
-                    item={items} onClose={hideDetails} />}
+                    _id={props._id}
+                    name={props.name}
+                    category={props.category}
+                    description={props.description}
+                    price={props.price}
+                    img_name={props.img_name}
+                    item={props} 
+                    onClose={hideDetails} 
+                    updateMenuItem={props.updateMenuItem}
+                    hideMenuItem={props.hideMenuItem}
+                    />}
             </div>
         </div>
     );
