@@ -47,10 +47,6 @@ const Catering = () => {
                 description="BRING THE RHONE EXPERIENCE TO YOUR EVENT"
             />
 
-            <div className="add-item-button">
-                <button id="btn-add-item" onClick={openAddDialog}>+ Add Catering Item</button>
-            </div>
-
             {showAddDialog && (<AddItem
                 add_item_to_catering={addItemToCatering}
                 close_dialog={closeAddDialog}
