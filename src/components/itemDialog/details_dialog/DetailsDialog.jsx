@@ -9,10 +9,12 @@ const DetailsDialog = ({item, showEdit, showDelete}) => {
             <p>{item.description}</p>
             <span className="item-price">{item.price}</span>
 
+            {item.category === "SUGGESTIONS" && (
             <div className="item-dialog-buttons">
                 <button id="btn-edit-item" onClick={showEdit}>Edit</button>
                 <button id="btn-delete-item" onClick={showDelete}>Delete</button>
             </div>
+            )}
         </div>
     );
 };
