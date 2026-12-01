@@ -43,7 +43,7 @@ const AddItem = (props) => {
                     <form onSubmit={addItemtoServer}>
                         <p>
                             <label htmlFor="item-name">Name:</label>
-                            <input type="text" id="item-name" name="name" required minlength="3"/>
+                            <input type="text" id="item-name" name="name" required minLength="3"/>
                         </p>
 
                         <p>
@@ -60,6 +60,11 @@ const AddItem = (props) => {
                             <label htmlFor="item-category">Category:</label>
                             <select id="item-category" name="category" required>
                                 <option value="">Select a category</option>
+                                <option value="APPETIZERS">APPETIZERS</option>
+                                <option value="STEAK & CHOPS">STEAK & CHOPS</option>
+                                <option value="SEAFOOD">SEAFOOD</option>
+                                <option value="DESSERT">DESSERT</option>
+                                <option value="WINES">WINES</option>
                                 <option value="SUGGESTIONS">SUGGESTIONS</option>
                             </select>
                         </p>
